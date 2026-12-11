@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>پنل مدیریت | CITYMASH</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="index.html">CITY<span>MASH</span></a>
+      <div style="display:flex;gap:8px">
+        <a class="btn small" href="index.html">مشاهده سایت</a>
+        <button class="btn small hidden" id="logout" type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="setup"></div>
+
+    <!-- ورود -->
+    <div class="login-box hidden" id="login">
+      <h1>ورود مدیر</h1>
+      <p>با ایمیل و رمزی که در Supabase ساخته‌اید وارد شوید.</p>
+      <form class="panel" id="login-form">
+        <div class="field">
+          <label for="email">ایمیل</label>
+          <input type="email" id="email" autocomplete="username" dir="ltr" required>
+        </div>
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <input type="password" id="password" autocomplete="current-password" dir="ltr" required>
+        </div>
+        <button class="btn primary block" id="login-btn" type="submit">ورود</button>
+      </form>
+    </div>
+
+    <!-- پنل -->
+    <div class="hidden" id="panel">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="photos" type="button">عکس‌ها</button>
+        <button class="tab" data-tab="results" type="button">نتایج</button>
+        <button class="tab" data-tab="messages" type="button">پیام‌ها <span id="pending-badge"></span></button>
+        <button class="tab" data-tab="settings" type="button">تنظیمات</button>
+      </div>
+
+      <!-- عکس‌ها -->
+      <section data-pane="photos">
+        <div class="panel" style="margin-bottom:16px">
+          <h2 style="font-size:17px;margin-bottom:12px">آپلود عکس جدید</h2>
+          <img class="preview hidden" id="preview" alt="پیش‌نمایش">
+          <div class="field">
+            <label for="file">انتخاب عکس از گوشی</label>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div class="field">
+            <label for="title">نام یا عنوان عکس</label>
+            <input type="text" id="title" maxlength="60" placeholder="مثلاً: علی در سفر شمال">
+          </div>
+          <button class="btn primary block" id="upload-btn" type="button">آپلود عکس</button>
+          <div class="progress hidden" id="progress"><i></i></div>
+          <p class="hint" style="margin-top:8px">عکس قبل از آپلود به‌طور خودکار کوچک و بهینه می‌شود.</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b id="k-photos">۰</b><span>تعداد عکس</span></div>
+          <div class="kpi"><b id="k-votes">۰</b><span>مجموع رأی</span></div>
+          <div class="kpi"><b id="k-top">—</b><span>پیشتاز</span></div>
+        </div>
+        <div class="stack" id="photo-list"></div>
+      </section>
+
+      <!-- نتایج -->
+      <section class="hidden" data-pane="results">
+        <div class="results" id="admin-results"></div>
+        <div class="panel" style="margin-top:16px">
+          <h3 style="font-size:16px;margin-bottom:6px">شروع دوباره رأی‌گیری</h3>
+          <p class="hint" style="margin-bottom:10px">همه رأی‌ها پاک می‌شود و قابل بازگشت نیست. عکس‌ها باقی می‌مانند.</p>
+          <button class="btn danger block" id="reset-btn" type="button">پاک‌کردن همه رأی‌ها</button>
+        </div>
+      </section>
+
+      <!-- پیام‌ها -->
+      <section class="hidden" data-pane="messages">
+        <h2 style="font-size:17px;margin-bottom:10px">در انتظار تأیید</h2>
+        <div class="stack" id="pending-list"></div>
+        <h2 style="font-size:17px;margin:22px 0 10px">منتشرشده</h2>
+        <div class="stack" id="approved-list"></div>
+      </section>
+
+      <!-- تنظیمات -->
+      <section class="hidden" data-pane="settings">
+        <div class="panel">
+          <div class="switch-row">
+            <div>رأی‌گیری فعال باشد<small>اگر خاموش شود کاربران نمی‌توانند رأی بدهند.</small></div>
+            <label class="switch"><input type="checkbox" id="sw-voting"><span></span></label>
+          </div>
+          <div class="switch-row">
+            <div>ارسال پیام فعال باشد<small>اگر خاموش شود فرم پیام‌ها مخفی می‌شود.</small></div>
+            <label class="switch"><input type="checkbox" id="sw-messages"><span></span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toasts"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
